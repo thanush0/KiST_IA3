@@ -1,0 +1,38 @@
+{
+  "name": "proofpass",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ProofPass - zero-knowledge credential passes (circom + Groth16, FastAPI, React)",
+  "type": "module",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "build:circuit": "bash scripts/build-circuit.sh",
+    "test:circuit": "node --test \"tests/circuit/*.test.mjs\"",
+    "test:backend": "cd backend && python -m pytest",
+    "test:frontend": "npm --prefix frontend run test",
+    "test:e2e": "npm --prefix frontend run e2e",
+    "test": "npm run test:circuit && npm run test:backend && npm run test:frontend",
+    "lint": "cd backend && python -m ruff check . && cd ../frontend && npm run lint",
+    "build": "npm --prefix frontend run build",
+    "dev:backend": "cd backend && python -m uvicorn app.main:app --reload --port 8000",
+    "dev:frontend": "npm --prefix frontend run dev"
+  },
+  "keywords": [
+    "zero-knowledge",
+    "zk-snark",
+    "credentials",
+    "groth16"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "circomlib": "2.0.5",
+    "circomlibjs": "0.1.7",
+    "snarkjs": "^0.7.6"
+  },
+  "overrides": {
+    "underscore": "1.13.8"
+  }
+}

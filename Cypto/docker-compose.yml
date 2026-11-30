@@ -1,0 +1,74 @@
+# Development: docker compose up -d db
+# Full stack: docker compose --profile app up --build -d
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: proofpass
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: proofpass
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5434}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U proofpass -d proofpass"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  tests:
+    profiles: ["test"]
+    build:
+      context: .
+      target: test
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: test
+      DATABASE_URL: postgresql+psycopg://proofpass:${POSTGRES_PASSWORD}@db:5432/proofpass
+      TEST_DATABASE_URL: postgresql+psycopg://proofpass:${POSTGRES_PASSWORD}@db:5432/proofpass
+      SECRET_KEY: test-only-secret-key-that-is-long-enough-123456
+      PUBLIC_ORIGIN: http://testserver
+      MAIL_BACKEND: memory
+      RATE_LIMIT_ENABLED: "false"
+
+  app:
+    profiles: ["app"]
+    build:
+      context: .
+      target: runtime
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: production
+      DEMO_SHOP_ENABLED: ${DEMO_SHOP_ENABLED:-false}
+      DATABASE_URL: postgresql+psycopg://proofpass:${POSTGRES_PASSWORD}@db:5432/proofpass
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:8000}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      MAIL_BACKEND: ${MAIL_BACKEND:-smtp}
+      MAIL_FROM: ${MAIL_FROM:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+      SMTP_SSL: ${SMTP_SSL:-false}
+      INVITATION_TTL_DAYS: ${INVITATION_TTL_DAYS:-14}
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  pgdata:

@@ -1,0 +1,24 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+dist/
+.pytest_cache/
+.ruff_cache/
+# development mail outbox (contains full claim links)
+.dev-outbox/
+# circuit build intermediates (final artifacts in build/ and frontend/public/zk are kept)
+build/*.ptau
+build/*_0000.zkey
+build/proofpass_js/
+build/*.r1cs
+build/*.sym
+frontend/test-results/
+frontend/playwright-report/
+# Generated ZK setup and browser proving assets
+/build/
+/frontend/public/zk/*.wasm
+/frontend/public/zk/*.zkey
