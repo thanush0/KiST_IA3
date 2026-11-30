@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "type": "linear_gnb_ranker",
+  "version": "example-only-not-trained",
+  "features": [
+    "rsrp",
+    "rsrq",
+    "sinr",
+    "rssi",
+    "distance",
+    "load",
+    "serving",
+    "speed",
+    "direction"
+  ],
+  "weights": {
+    "rsrp": 0.0,
+    "rsrq": 0.0,
+    "sinr": 0.0,
+    "rssi": 0.0,
+    "distance": 0.0,
+    "load": 0.0,
+    "serving": 0.0,
+    "speed": 0.0,
+    "direction": 0.0
+  },
+  "bias": 0.0,
+  "threshold": 0.04,
+  "_note": "Schema example only. Replace with weights exported from your actually trained model. Zero weights do not constitute a useful trained model."
+}

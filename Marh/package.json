@@ -1,0 +1,20 @@
+{
+  "name": "coimbatore-5g-ran-digital-twin",
+  "private": true,
+  "version": "1.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/start-local.js",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node tests/validate-project.mjs",
+    "test:bridge": "python tests/validate-model-bridge.py"
+  },
+  "dependencies": {
+    "maplibre-gl": "6.4.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "vite": "^6.1.0"
+  }
+}
