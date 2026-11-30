@@ -1,0 +1,103 @@
+import pandas as pd
+import streamlit as st
+
+from components.sidebar import setup_page
+from services import api_client as api
+
+setup_page(
+    "Model performance",
+    "Detection engine status, model availability and evaluation information.",
+    "view_models",
+)
+
+m = api.try_get("/models")
+if not m:
+    st.stop()
+
+active = m.get("active") or {}
+name = active.get("name", "Unknown")
+version = active.get("version", "Unknown")
+loaded = bool(m.get("model_file_loaded", False))
+
+st.subheader("Active detection system")
+
+c1, c2, c3 = st.columns(3)
+with c1:
+    st.metric("Active detection", name)
+with c2:
+    st.metric("Version", str(version))
+with c3:
+    st.metric("ML model file", "Loaded" if loaded else "Not loaded")
+
+if loaded:
+    st.success("A machine-learning model file is available to the detection service.")
+else:
+    st.info(
+        "The system is currently using the Rules baseline. "
+        "No machine-learning model file is loaded. "
+        "Rule-based detection remains the active detection method."
+    )
+
+st.divider()
+st.subheader("Detection mode")
+
+if "rule" in str(name).lower() and not loaded:
+    st.markdown("""
+    **Rules-based detection is active.**
+
+    The Central Server evaluates incoming activity using its configured
+    detection rules. This is the current operational detection method.
+
+    - No ML model inference is currently active.
+    - Rule-based alerts and monitoring continue to work.
+    - ML accuracy, precision, recall and F1 are not applicable to this
+      active rules-only configuration.
+    """)
+else:
+    st.markdown(
+        f"Current detection engine: **{name}**, version **{version}**."
+    )
+
+st.divider()
+st.subheader("Model evaluation")
+
+if api.is_central():
+    st.info(
+        "The Central Server does not currently store model evaluation results. "
+        "Therefore, this page does not display invented accuracy, precision, "
+        "recall, F1 or confusion-matrix values."
+    )
+else:
+    results = api.try_get("/metrics")
+    items = (results or {}).get("items", [])
+    if items:
+        df = pd.DataFrame(items)
+        st.dataframe(df, use_container_width=True, hide_index=True)
+    else:
+        st.info("No model evaluation results are stored.")
+
+st.divider()
+st.subheader("V3 machine-learning integration")
+
+st.warning(
+    "V3 is not active in the live detection pipeline. Its research evaluation "
+    "results must not be presented as live operational performance."
+)
+
+st.markdown("""
+**Requirements before activation**
+
+1. Verify that live activity data matches all 22 V3 input features.
+2. Collect sufficient historical user activity for baseline features.
+3. Validate feature calculations and data quality.
+4. Test model loading and inference through the Central Server.
+5. Run controlled validation before enabling ML detection.
+""")
+
+with st.expander("Why are ML metrics not displayed?"):
+    st.write(
+        "The Central Server currently reports the active detection engine "
+        "and model-file availability, but does not provide stored evaluation "
+        "metrics. The dashboard only displays metrics that are actually "
+        "available from its backend."
+    )

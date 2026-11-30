@@ -1,0 +1,22 @@
+[Unit]
+Description=InsiderGuard AI Laboratory Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=insiderguard
+Group=insiderguard
+WorkingDirectory=/opt/insiderguard_lab_agent
+EnvironmentFile=/etc/insiderguard/agent.env
+ExecStart=/opt/insiderguard_lab_agent/.venv/bin/python /opt/insiderguard_lab_agent/main.py
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/insiderguard /var/log/insiderguard
+
+[Install]
+WantedBy=multi-user.target

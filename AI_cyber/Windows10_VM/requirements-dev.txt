@@ -1,0 +1,4 @@
+-r Central_Server/requirements.txt
+-r Lab_Agent/InsiderGuardAI/requirements.txt
+-r Administrator_Dashboard/insiderguard_admin/requirements.txt
+pytest==8.3.5

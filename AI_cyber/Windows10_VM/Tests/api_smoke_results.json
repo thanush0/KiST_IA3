@@ -1,0 +1,52 @@
+{
+  "passed": 9,
+  "total": 9,
+  "results": [
+    {
+      "name": "Central Server starts and health endpoint responds",
+      "passed": true,
+      "detail": "{'status': 'ok', 'api_version': '1.0.0', 'database_connected': True, 'ml_model_available': False, 'server_timestamp': '2026-11-17T09:10:52.430697+00:00'}"
+    },
+    {
+      "name": "Enrollment without code is rejected",
+      "passed": true,
+      "detail": "HTTP 403"
+    },
+    {
+      "name": "Real Lab Agent enrolls and stores credentials",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Agent credentials file permissions are restrictive",
+      "passed": true,
+      "detail": "0o600"
+    },
+    {
+      "name": "Agent collected and delivered telemetry; queue drained",
+      "passed": true,
+      "detail": "{'sent': 5}"
+    },
+    {
+      "name": "Administrator can authenticate",
+      "passed": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "Central Server lists the enrolled agent",
+      "passed": true,
+      "detail": "{\"items\":[{\"agent_id\":\"AG_633D233698224EFC\",\"computer_name\":\"638faa64ff16\",\"operating_system\":\"Linux-6.18.57-x86_64-with-glibc2.41\",\"agent_version\":\"1.0.0\",\"status\":\"ACTIVE\",\"last_seen\":\"2026-11-17T09"
+    },
+    {
+      "name": "Central Server persists agent activity",
+      "passed": true,
+      "detail": "{\"total\":5,\"items\":[{\"event_id\":\"d4a13983-6939-4436-8d45-8180214de841\",\"agent_id\":\"AG_633D233698224EFC\",\"user_id\":null,\"computer_id\":\"638faa64ff16\",\"event_type\":\"USB_ACTIVITY\",\"timestamp\":\"2026-11-17T"
+    },
+    {
+      "name": "Invalid agent token is rejected",
+      "passed": true,
+      "detail": "HTTP 401"
+    }
+  ],
+  "temp_dir": "/tmp/ig_api_smoke_kwc0ufo9"
+}

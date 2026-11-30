@@ -1,0 +1,12 @@
+# Secrets and local state
+**/.env
+**/*.db
+**/*.sqlite3
+**/data/
+**/logs/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+Tests/e2e_results_current.json

@@ -1,0 +1,24 @@
+
+# InsiderGuard AI
+AI_cyber/**/.venv/
+AI_cyber/**/venv/
+AI_cyber/**/__pycache__/
+AI_cyber/**/*.pyc
+AI_cyber/**/.env
+AI_cyber/**/*.log
+AI_cyber/**/.pytest_cache/
+
+# InsiderGuard AI - sensitive and temporary files
+AI_cyber/**/.env
+AI_cyber/**/.env.*
+!AI_cyber/**/.env.example
+AI_cyber/**/*.db
+AI_cyber/**/*.log
+AI_cyber/**/__pycache__/
+AI_cyber/**/.venv/
+AI_cyber/**/venv/
+AI_cyber/**/*.pyc
+AI_cyber/**/.pytest_cache/
+AI_cyber/**/*backup*
+AI_cyber/**/*.bak
+AI_cyber/Windows10_VM/*.zip

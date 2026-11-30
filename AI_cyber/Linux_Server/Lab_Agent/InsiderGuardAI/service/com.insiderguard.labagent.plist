@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>Label</key><string>com.insiderguard.labagent</string>
+<key>ProgramArguments</key><array><string>/opt/insiderguard_lab_agent/.venv/bin/python</string><string>/opt/insiderguard_lab_agent/main.py</string></array>
+<key>WorkingDirectory</key><string>/opt/insiderguard_lab_agent</string>
+<key>RunAtLoad</key><true/><key>KeepAlive</key><true/>
+<key>StandardOutPath</key><string>/var/log/insiderguard/agent.out.log</string>
+<key>StandardErrorPath</key><string>/var/log/insiderguard/agent.err.log</string>
+</dict></plist>

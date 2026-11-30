@@ -1,0 +1,25 @@
+INSIDERGUARD AI — UNIVERSAL LAB AGENT INSTALLER
+================================================
+One cross-platform package for Windows 10/11, Linux (systemd), and macOS.
+
+1. Extract this ZIP on the lab computer.
+2. Open a terminal in the extracted InsiderGuardAI folder.
+3. Run:
+   Windows (PowerShell as Administrator): py -3 install.py
+   Linux: sudo python3 install.py
+   macOS: sudo python3 install.py
+
+4. Enter the Central Server HTTPS URL. Supply a pre-enrolled Agent ID/token if your administrator has issued them. Otherwise the server must issue credentials through /api/v1/agents/register.
+5. File monitoring is OFF by default. Enable only with authorization and narrow approved lab directories.
+6. Verify:
+   Linux: sudo systemctl status insiderguard
+   macOS: sudo launchctl list | grep insiderguard
+   Windows: schtasks /Query /TN InsiderGuardLabAgent /V
+
+Install without auto-start:
+   python install.py --no-service --target ./insiderguard-agent
+
+Uninstall:
+   python uninstall.py
+
+The server must implement the documented registration, heartbeat and batch APIs. The installer cannot invent server credentials or configure the server itself. This package is a universal Python installer, not separately code-signed MSI/PKG/DMG binaries. Review privacy and permissions documentation before deployment.

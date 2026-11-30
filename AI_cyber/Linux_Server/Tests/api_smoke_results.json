@@ -1,0 +1,52 @@
+{
+  "passed": 9,
+  "total": 9,
+  "results": [
+    {
+      "name": "Central Server starts and health endpoint responds",
+      "passed": true,
+      "detail": "{'status': 'ok', 'api_version': '1.0.0', 'database_connected': True, 'ml_model_available': False, 'server_timestamp': '2026-11-25T06:45:48.820489+00:00'}"
+    },
+    {
+      "name": "Enrollment without code is rejected",
+      "passed": true,
+      "detail": "HTTP 403"
+    },
+    {
+      "name": "Real Lab Agent enrolls and stores credentials",
+      "passed": true,
+      "detail": "t\n  File \"/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py\", line 764, in __call__\n  File \"/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py\", line 175, in call\nartifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.\n"
+    },
+    {
+      "name": "Agent credentials file permissions are restrictive",
+      "passed": true,
+      "detail": "0o600"
+    },
+    {
+      "name": "Agent collected and delivered telemetry; queue drained",
+      "passed": true,
+      "detail": "{'sent': 5}"
+    },
+    {
+      "name": "Administrator can authenticate",
+      "passed": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "Central Server lists the enrolled agent",
+      "passed": true,
+      "detail": "{\"items\":[{\"agent_id\":\"AG_80AC3184A7D4459B\",\"computer_name\":\"5d3b78a0a962\",\"operating_system\":\"Linux-6.18.57-x86_64-with-glibc2.41\",\"agent_version\":\"1.0.0\",\"status\":\"ACTIVE\",\"last_seen\":\"2026-11-25T06"
+    },
+    {
+      "name": "Central Server persists agent activity",
+      "passed": true,
+      "detail": "{\"total\":5,\"items\":[{\"event_id\":\"9360c0a0-77de-4163-b743-04d4ce03f819\",\"agent_id\":\"AG_80AC3184A7D4459B\",\"user_id\":\"usr_82b1559d7a6eb94e\",\"computer_id\":\"5d3b78a0a962\",\"event_type\":\"USB_ACTIVITY\",\"times"
+    },
+    {
+      "name": "Invalid agent token is rejected",
+      "passed": true,
+      "detail": "HTTP 401"
+    }
+  ],
+  "temp_dir": "/tmp/ig_api_smoke_xw931agw"
+}

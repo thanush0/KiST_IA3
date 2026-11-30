@@ -1,0 +1,2 @@
+# Optional native filesystem event backend; the agent includes a standard-library polling fallback.
+watchdog==6.0.0

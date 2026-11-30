@@ -1,0 +1,170 @@
+[
+ {
+  "step": 1,
+  "name": "Central Server started, /health responds",
+  "result": "PASS",
+  "detail": "{\"status\": \"ok\", \"api_version\": \"1.0.0\", \"database_connected\": true, \"ml_model_available\": false, \"server_timestamp\": \"2026-11-16T10:38:43.247905+00:00\"}"
+ },
+ {
+  "step": 2,
+  "name": "Enrollment without code is refused (secret enforced)",
+  "result": "PASS",
+  "detail": "HTTP 403"
+ },
+ {
+  "step": 3,
+  "name": "Real agent enrolled; agent_id + token persisted (0600)",
+  "result": "PASS",
+  "detail": "agent_id=AG_89DA6EEA6C79447B"
+ },
+ {
+  "step": 4,
+  "name": "Real collectors produced events; heartbeat + batch delivered and acknowledged (queue drained)",
+  "result": "PASS",
+  "detail": "queue={'sent': 5}"
+ },
+ {
+  "step": 5,
+  "name": "Synthetic detection-condition event (6 failed logins) delivered via real Agent",
+  "result": "PASS",
+  "detail": "pending_after_delivery=0 rejected=0 agent_id=AG_89DA6EEA6C79447B"
+ },
+ {
+  "step": 6,
+  "name": "Administrator authenticates against Central Server",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "step": 7,
+  "name": "Events stored in Central DB (no duplicates)",
+  "result": "PASS",
+  "detail": "total=11 types=['LOGIN_ACTIVITY', 'NETWORK_ACTIVITY', 'SYSTEM_ACTIVITY', 'SYSTEM_HEALTH', 'USB_ACTIVITY']"
+ },
+ {
+  "step": 8,
+  "name": "Risk assessment + alert generated for the documented condition",
+  "result": "PASS",
+  "detail": "{\"alert_id\": \"ALT_3d064a94a86b4d90\", \"severity\": \"MEDIUM\", \"risk_score\": 35, \"reason\": \"Repeated login failures in agent reporting interval\"}"
+ },
+ {
+  "step": 9,
+  "name": "Dashboard login through real UI form in central mode",
+  "result": "PASS",
+  "detail": "errors=[]"
+ },
+ {
+  "step": 10,
+  "name": "Overview shows real counts (computers/events/alerts)",
+  "result": "PASS",
+  "detail": "{'Registered users': '1', 'Lab computers': '1', 'Online': '1', 'Offline': '0', 'Activity events': '11', 'Normal detections': '10', 'Suspicious detections': '1', 'Unresolved alerts': '1', 'High-risk alerts': '0'}"
+ },
+ {
+  "step": 11,
+  "name": "Registered computer appears in Lab Computers",
+  "result": "PASS",
+  "detail": "rows=1 status=['Online']"
+ },
+ {
+  "step": 12,
+  "name": "Activity records appear in Activity Monitoring",
+  "result": "PASS",
+  "detail": "rows=11"
+ },
+ {
+  "step": 13,
+  "name": "Threat Detection lists stored predictions",
+  "result": "PASS",
+  "detail": "rows=11"
+ },
+ {
+  "step": 14,
+  "name": "Security Alerts page shows the alert",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "step": 15,
+  "name": "Alert status + assignment + investigation note persisted in Central DB",
+  "result": "PASS",
+  "detail": "status=INVESTIGATING notes=1"
+ },
+ {
+  "step": 16,
+  "name": "Dashboard re-reads and displays updated status",
+  "result": "PASS",
+  "detail": "{'Severity': 'MEDIUM', 'Status': 'INVESTIGATING', 'Risk score': '35.00', 'Assigned': 'admin'}"
+ },
+ {
+  "step": 17,
+  "name": "Report generated from stored data and contains the alert",
+  "result": "PASS",
+  "detail": "970 bytes text/csv"
+ },
+ {
+  "step": 18,
+  "name": "PDF report renders",
+  "result": "PASS",
+  "detail": "2954 bytes"
+ },
+ {
+  "step": 19,
+  "name": "Admin actions visible in Audit Logs page",
+  "result": "PASS",
+  "detail": "missing=[]"
+ },
+ {
+  "step": 20,
+  "name": "User Management renders in central mode without exception",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "step": 20,
+  "name": "Model Performance renders in central mode without exception",
+  "result": "PASS",
+  "detail": "No model evaluation metrics are stored by the Central Server, so none are shown. If the ac"
+ },
+ {
+  "step": 20,
+  "name": "Behaviour Analysis renders in central mode without exception",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "step": 20,
+  "name": "Reports renders in central mode without exception",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "step": 20,
+  "name": "System Configuration renders in central mode without exception",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "step": 21,
+  "name": "Invalid/expired token -> 401, session cleared",
+  "result": "PASS",
+  "detail": "Invalid or expired administrator token"
+ },
+ {
+  "step": 22,
+  "name": "Central Server unreachable -> friendly error (no crash)",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "step": 23,
+  "name": "Revoked agent: uploads refused, events stay queued (no loss, no crash)",
+  "result": "PASS",
+  "detail": "pending=6"
+ },
+ {
+  "step": 24,
+  "name": "Server down: agent collects and buffers locally, exits cleanly",
+  "result": "PASS",
+  "detail": "rc=0"
+ }
+]
