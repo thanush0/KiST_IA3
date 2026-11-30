@@ -27,7 +27,7 @@ KiST_IA3/
 ├── Malware/
 │   └── Malware-related practical exercises
 │
-├── Marh/
+├── Maths/
 │   └── Mathematics-related exercises
 │
 ├── .gitignore
